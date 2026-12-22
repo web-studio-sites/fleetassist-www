@@ -1,11 +1,13 @@
 // Cookie consent: a banner with Accept / Reject, remembered in the browser.
-// Google Analytics, footer scripts marked "only load after cookie consent"
-// (held in <template data-consent-scripts>) and the Contact page's Google Map
-// only load after the visitor accepts (or, for the map, clicks "Show map").
+// Google Analytics and footer scripts marked "only load after cookie consent"
+// (held in <template data-consent-scripts>) only load after the visitor
+// accepts. The Contact page's Google Map only loads when the visitor clicks
+// "Show map": the banner asks about analytics, so accepting it doesn't cover
+// the map's cookies.
 // Rejecting later removes any Analytics cookies already set.
 // See CookieBanner.astro and BaseLayout.astro.
 
-const STORAGE_KEY = 'df-cookie-consent';
+const STORAGE_KEY = 'fleetassist-cookie-consent';
 
 function readChoice() {
   try { return localStorage.getItem(STORAGE_KEY); } catch { return null; }
@@ -84,7 +86,6 @@ export function initConsent() {
 
   const apply = (choice) => {
     if (choice === 'granted') {
-      showMaps();
       loadConsentScripts();
       if (analyticsId && onLiveSite) loadAnalytics(analyticsId);
     } else if (choice === 'denied') {

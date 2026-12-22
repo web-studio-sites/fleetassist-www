@@ -2380,9 +2380,9 @@ body.no-scroll {
   max-width: 76rem;
   margin-inline: auto;
   padding: var(--space-s) var(--space-m);
-  background: var(--primary-d-8);
+  background: var(--primary-d-2);
   color: var(--light);
-  border-top: 4px solid var(--primary);
+  border-top: 4px solid var(--secondary);
   border-top-left-radius: var(--radius-xl);
   border-bottom-right-radius: var(--radius-xl);
   box-shadow: 0 2px 15px 0 rgba(0, 0, 0, 0.29);
@@ -2404,19 +2404,20 @@ body.no-scroll {
   margin: 0;
 }
 .consent-banner__text a {
-  color: var(--primary-l-5);
+  color: var(--secondary-l-3);
   text-decoration: underline;
 }
 .consent-banner__actions {
   display: flex;
   gap: var(--space-xs);
 }
-.consent-banner .consent-banner__reject {
-  background: transparent;
-  box-shadow: inset 0 0 0 2px var(--primary);
+/* Accept and Reject look the same, so neither choice is pushed. */
+.consent-banner .consent-banner__actions .bricks-button {
+  background: var(--secondary);
+  color: var(--primary);
 }
-.consent-banner .consent-banner__reject:hover {
-  background: var(--primary-d-5);
+.consent-banner .consent-banner__actions .bricks-button:hover {
+  background: var(--secondary-l-3);
 }
 .cookie-settings-link {
   background: none;
